@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f4f9">
+    <title>Mi Diario</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="diary-card" aria-labelledby="pageTitle">
+            <header class="app-header">
+                <span class="app-icon" aria-hidden="true">✦</span>
+                <div>
+                    <h1 id="pageTitle">Mi Diario</h1>
+                    <p>Un momento para registrar cómo estás hoy.</p>
+                </div>
+            </header>
+
+            <div class="app-state" aria-label="Estado de la aplicación">
+                <p id="connectionStatus" class="connection-status" role="status" aria-live="polite">● Comprobando conexión</p>
+                <p id="syncStatus" class="sync-status" role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <form id="diarioForm" novalidate>
+                <section class="form-section stress-section" aria-labelledby="stressLabel">
+                    <div class="section-heading">
+                        <label id="stressLabel" for="estres">Nivel de estrés</label>
+                        <output id="valEstres" for="estres" aria-live="polite">5 / 10</output>
+                    </div>
+                    <input type="range" id="estres" name="estres" min="1" max="10" value="5" aria-describedby="estresAyuda estresEscala">
+                    <div class="range-scale" id="estresEscala" aria-hidden="true">
+                        <span>Bajo</span><span>Medio</span><span>Alto</span>
+                    </div>
+                    <p class="field-help" id="estresAyuda">Desliza para reflejar cómo te sientes ahora.</p>
+                </section>
+
+                <section class="form-section">
+                    <label for="comida">¿Qué estoy comiendo?</label>
+                    <input type="text" id="comida" name="comida" placeholder="Ej.: ensalada, pizza..." autocomplete="off" required aria-describedby="comidaError">
+                    <p class="field-error" id="comidaError" role="alert" hidden></p>
+                </section>
+
+                <section class="form-section">
+                    <label for="emocion">Emoción dominante</label>
+                    <div class="select-wrap">
+                        <select id="emocion" name="emocion">
+                            <option value="Feliz">😊 Feliz</option>
+                            <option value="Tranquilo">😌 Tranquilo</option>
+                            <option value="Ansioso">😰 Ansioso</option>
+                            <option value="Cansado">😴 Cansado</option>
+                            <option value="Enojado">😡 Enojado</option>
+                            <option value="Productivo">🚀 Productivo</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <label for="ideas">Ideas espontáneas</label>
+                    <textarea id="ideas" name="ideas" placeholder="Escribe lo que se te ocurra..."></textarea>
+                </section>
+
+                <div id="formStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+                <button id="saveButton" type="submit">Guardar registro</button>
+            </form>
+        </section>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

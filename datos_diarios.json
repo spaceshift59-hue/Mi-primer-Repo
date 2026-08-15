@@ -1,0 +1,47 @@
+[
+    {
+        "estres": "9",
+        "comida": "Arrozon con frijoles de bejuco con pollo guisado ",
+        "emocion": "Ansioso",
+        "ideas": "App movil para tener control de mi vida",
+        "timestamp": "2026-08-13 00:15:10"
+    },
+    {
+        "estres": "2",
+        "comida": "Bollos fritos con queso y salchicha ",
+        "emocion": "Tranquilo",
+        "ideas": "No hay",
+        "timestamp": "2026-08-14 20:06:04"
+    },
+    {
+        "id": "bc1f9bf3-50af-46e0-9316-39ac47eafa51",
+        "createdAt": "2026-08-15T01:41:20.689Z",
+        "estres": "5",
+        "comida": "Pifas",
+        "emocion": "Feliz",
+        "ideas": "Completar cursos",
+        "syncStatus": "pending",
+        "timestamp": "2026-08-14 20:41:21"
+    },
+    {
+        "id": "cc31b162-65ce-415b-9d87-dd0df01c03b8",
+        "createdAt": "2026-08-15T01:46:39.597Z",
+        "estres": "5",
+        "comida": "Nadawww",
+        "emocion": "Enojado",
+        "ideas": "Nnn",
+        "syncStatus": "pending",
+        "timestamp": "2026-08-14 20:46:39"
+    },
+    {
+        "id": "eb5057a6-f25d-486a-b4ae-77107bdb29f7",
+        "createdAt": "2026-08-15T01:45:59.760Z",
+        "estres": "5",
+        "comida": "Nada",
+        "emocion": "Feliz",
+        "ideas": "No hay",
+        "syncStatus": "pending",
+        "syncError": "Failed to fetch",
+        "timestamp": "2026-08-14 20:46:39"
+    }
+]
