@@ -1,49 +1,70 @@
-from flask import Flask, request, jsonify, send_from_directory
-import json
 import os
-from datetime import datetime
+import uuid
+from datetime import datetime, timezone
 
-app = Flask(
-    __name__,
-    static_folder='static',
-    static_url_path='',
-    template_folder='static'
-)
+from flask import Flask, jsonify, request, send_from_directory
 
-DB_FILE = 'datos_diarios.json'
+from storage import create_storage
 
-# Inicializar el archivo JSON si no existe
-if not os.path.exists(DB_FILE):
-    with open(DB_FILE, 'w', encoding='utf-8') as f:
-        json.dump([], f)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_FILE = os.path.join(BASE_DIR, 'datos_diarios.json')
+
+app = Flask(__name__, static_folder='static', static_url_path='', template_folder='static')
+storage = create_storage(DB_FILE, os.environ.get('DATABASE_URL'))
+
 
 @app.route('/')
 def index():
     return send_from_directory('static', 'index.html')
 
+
 @app.route('/api/save', methods=['POST'])
 def save_entry():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({'status': 'error', 'message': 'Se requiere un objeto JSON válido.'}), 400
+
     try:
-        data = request.json
-        data['timestamp'] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        entry = prepare_entry(data)
+        saved_entry = storage.save_entry(entry)
+        return jsonify({
+            'status': 'success',
+            'message': 'Registro guardado',
+            'id': saved_entry['id']
+        }), 201
+    except ValueError as error:
+        return jsonify({'status': 'error', 'message': str(error)}), 400
+    except Exception:
+        app.logger.exception('No se pudo guardar el registro.')
+        return jsonify({
+            'status': 'error',
+            'message': 'No se pudo guardar el registro. Inténtalo de nuevo.'
+        }), 500
 
-        # Leer datos existentes
-        with open(DB_FILE, 'r', encoding='utf-8') as f:
-            entries = json.load(f)
 
-        # Añadir nueva entrada
-        entries.append(data)
+def prepare_entry(data):
+    """Normaliza solicitudes nuevas y conserva compatibilidad con clientes antiguos."""
+    entry_id = data.get('id') or str(uuid.uuid4())
+    try:
+        entry_id = str(uuid.UUID(str(entry_id)))
+    except (AttributeError, TypeError, ValueError) as error:
+        raise ValueError('El id debe ser un UUID válido.') from error
 
-        # Guardar todo
-        with open(DB_FILE, 'w', encoding='utf-8') as f:
-            json.dump(entries, f, indent=4, ensure_ascii=False)
+    created_at = data.get('createdAt') or datetime.now(timezone.utc).isoformat()
+    if not isinstance(created_at, str):
+        raise ValueError('createdAt debe ser una fecha ISO válida.')
 
-        return jsonify({"status": "success", "message": "Registro guardado"}), 201
+    return {
+        'id': entry_id,
+        'createdAt': created_at,
+        'estres': str(data.get('estres', '')),
+        'comida': str(data.get('comida', '')),
+        'emocion': str(data.get('emocion', '')),
+        'ideas': str(data.get('ideas', '')),
+    }
 
-    except Exception as e:
-        return jsonify({"status": "error", "message": str(e)}), 500
 
 if __name__ == '__main__':
-    # Escucha en 0.0.0.0 para acceso en red local
-    print("🚀 Servidor de diario iniciado...")
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    print('🚀 Servidor de diario iniciado en modo desarrollo...')
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=True)

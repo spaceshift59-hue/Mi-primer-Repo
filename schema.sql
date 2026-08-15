@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS diary_entries (
+    id UUID PRIMARY KEY,
+    estres TEXT NOT NULL,
+    comida TEXT NOT NULL,
+    emocion TEXT NOT NULL,
+    ideas TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
